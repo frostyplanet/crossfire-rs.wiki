@@ -8,7 +8,21 @@
 - crossbeam v0.8.4
 - flume 0.11.1
 
-## Result
+## Charts
+
+![mpsc unbounded async](images/benchmark-2025-06-27/mpsc_unbounded_async.png)
+
+![mpmc unbounded async](images/benchmark-2025-06-27/mpmc_unbounded_async.png)
+
+![mpsc bounded size 100 async ](images/benchmark-2025-06-27/mpsc_bound_size_100_async.png)
+
+![mpmc bounded size 100 async ](images/benchmark-2025-06-27/mpmc_bound_size_100_async.png)
+
+![mpsc bounded size 1 async ](images/benchmark-2025-06-27/mpsc_bound_size_1_async.png)
+
+![spsc bounded size 100 async ](images/benchmark-2025-06-27/spsc_bound_size_100_async.png)
+
+## The numbers
 
 The measurement unit is million elements per second.
 
