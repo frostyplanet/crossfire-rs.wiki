@@ -2,13 +2,15 @@
 
 ## Platform
 
-- Intel(R) Core(TM) i7-8550U with hyper-thread and turbo boost on
+- Intel(R) Core(TM) i7-8550U with hyper-thread, turbo boost on
 - Ubuntu 24.04
 - rust 1.87.0
 - crossbeam v0.8.4
 - flume 0.11.1
 
 ## Result
+
+The measurement unit is million elements per second.
 
 **mpmc ubounded_async** | 2x2 | 4x4 | 8x8 | 16x16 |  
 -- | -- | -- | -- | -- | --
@@ -38,10 +40,23 @@ crossfire::mpmc (Me/s) |   | 8.8728 | 7.6762 | 7.4087 | 7.4475
 flume (Me/s) |   | 4.1362 | 2.685 | 2.3369 | 2.2937
   |   |   |   |   |  
 **mpmc bounded_sync (size 100)** |   | 2x2 | 4x4 | 8x8 | 16x16
-crossbeam |   | 14.199 | 15.507 | 13.926 | 8.9083
-flume |   | 4.4146 | 2.568 | 1.8669 | 1.4746
+crossbeam (Me/s) |   | 14.199 | 15.507 | 13.926 | 8.9083
+flume (Me/s) |   | 4.4146 | 2.568 | 1.8669 | 1.4746
   |   |   |   |   |  
 **mpsc bounded_sync (size 100)** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
-crossbeam | 17.817 | 18.881 | 19.659 | 19.553 | 16.912
-flume | 7.9591 | 5.4153 | 2.0428 | 0.71437 | 0.3531
+crossbeam (Me/s) | 17.817 | 18.881 | 19.659 | 19.553 | 16.912
+flume (Me/s)| 7.9591 | 5.4153 | 2.0428 | 0.71437 | 0.3531
+
+## Problem and Analysis
+
+- There might be a problem that `criterion` does not generate images on throughput. The data needs to be collected manually.
+
+- Unbounded is better than bounded due to fewer context switches. 
+
+- In most cases, Crossfire throughput is by far higher than Flume. In sync context, Flume is much slower than Crossbeam.
+
+- Currently, SPSC and MPSC are not better than MPMC. Further optimization is needed.
+
+- Inside 1-size bounded async tests, the throughput on crossfire dropped due to high context switches. 
+While Flume benchmark result shows that throughput increases when concurrency rises, which is weird. It's the only field in that Flume outperforms Crossfire.
 
