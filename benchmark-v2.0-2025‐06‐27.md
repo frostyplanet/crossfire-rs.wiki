@@ -1,0 +1,47 @@
+# Benchmark Result
+
+## Platform
+
+- Intel(R) Core(TM) i7-8550U with hyper-thread and turbo boost on
+- Ubuntu 24.04
+- rust 1.87.0
+- crossbeam v0.8.4
+- flume 0.11.1
+
+## Result
+
+**mpmc ubounded_async** | 2x2 | 4x4 | 8x8 | 16x16 |  
+-- | -- | -- | -- | -- | --
+crossfire::mpmc (Me/s) | 14.332 | 12.457 | 12.216 | 12.818 |  
+flume (Me/s) | 4.4773 | 1.6153 | 0.469 | 0.46694 |  
+  |   |   |   |   |  
+**mpsc unbounded_async** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+crossfire::mpmc (Me/s) | 15.691 | 14.455 | 13.154 | 10.545 | 10.47
+crossfire::mpsc (Me/s) | 18.021 | 15.148 | 13.299 | 11.127 | 10.12
+crossfire::spsc (Me/s) | 18.153 |   |   |   |  
+flume (Me/s) | 6.9507 | 5.3091 | 1.8452 | 0.46676 | 0.46855
+  |   |   |   |   |  
+**mpsc bounded_async (size 100)** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+crossfire::mpmc (Me/s) | 10.639 | 9.4709 | 7.4138 | 4.6991 | 3.9492
+crossfire::mpsc (Me/s) | 12.104 | 10.377 | 7.8992 | 5.2893 | 3.5925
+crossfire::spsc (Me/s) | 10.236 |   |   |   |  
+flume (Me/s) | 5.3625 | 4.3943 | 2.9271 | 1.9059 | 1.4388
+  |   |   |   |   |  
+**mpsc bounded_async (size 1)** | 1x1 |   |   |   |  
+crossfire::mpmc (Me/s) | 0.11658 |   |   |   |  
+crossfire::mpsc (Me/s) | 0.15023 |   |   |   |  
+crossfire::spsc (Me/s) | 0.15373 |   |   |   |  
+flume (Me/s) | 0.2056 |   |   |   |  
+  |   |   |   |   |  
+**mpmc bounded_async (size 100)** |   | 2x2 | 4x4 | 8x8 | 16x16
+crossfire::mpmc (Me/s) |   | 8.8728 | 7.6762 | 7.4087 | 7.4475
+flume (Me/s) |   | 4.1362 | 2.685 | 2.3369 | 2.2937
+  |   |   |   |   |  
+**mpmc bounded_sync (size 100)** |   | 2x2 | 4x4 | 8x8 | 16x16
+crossbeam |   | 14.199 | 15.507 | 13.926 | 8.9083
+flume |   | 4.4146 | 2.568 | 1.8669 | 1.4746
+  |   |   |   |   |  
+**mpsc bounded_sync (size 100)** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+crossbeam | 17.817 | 18.881 | 19.659 | 19.553 | 16.912
+flume | 7.9591 | 5.4153 | 2.0428 | 0.71437 | 0.3531
+
