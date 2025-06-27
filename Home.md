@@ -4,4 +4,4 @@ Welcome to the crossfire-rs wiki!
 
 # Benchmark
 
-[v2.0-2025-06-27]
+[v2.0-2025-06-27](benchmark-v2.0-2025‐06‐27)
