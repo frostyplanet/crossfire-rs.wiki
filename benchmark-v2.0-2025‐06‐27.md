@@ -43,7 +43,7 @@ crossfire::mpsc (Me/s) | 12.104 | 10.377 | 7.8992 | 5.2893 | 3.5925
 crossfire::spsc (Me/s) | 10.236 |   |   |   |  
 flume (Me/s) | 5.3625 | 4.3943 | 2.9271 | 1.9059 | 1.4388
   |   |   |   |   |  
-**mpsc bounded_async (size 1)** | 1x1 |   |   |   |  
+**mpsc bounded_async (size 1)** | 1x1 | 2x1  | 3x1  | 4x1  |  
 crossfire::mpmc (Me/s) | 0.11658 |   |   |   |  
 crossfire::mpsc (Me/s) | 0.15023 |   |   |   |  
 crossfire::spsc (Me/s) | 0.15373 |   |   |   |  
