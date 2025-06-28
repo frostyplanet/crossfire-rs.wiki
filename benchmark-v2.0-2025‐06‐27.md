@@ -26,10 +26,10 @@
 
 The measurement unit is million elements per second.
 
-**mpmc ubounded_async** | 2x2 | 4x4 | 8x8 | 16x16 |  
+**mpmc ubounded_async** | | 2x2 | 4x4 | 8x8 | 16x16 
 -- | -- | -- | -- | -- | --
-crossfire::mpmc (Me/s) | 14.332 | 12.457 | 12.216 | 12.818 |  
-flume (Me/s) | 4.7015 | 3.1206 | 3.0562 | 2.9572 |  
+crossfire::mpmc (Me/s) | | 14.332 | 12.457 | 12.216 | 12.818 
+flume (Me/s) | |4.7015 | 3.1206 | 3.0562 | 2.9572  
   |   |   |   |   |  
 **mpsc unbounded_async** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 crossfire::mpmc (Me/s) | 15.691 | 14.455 | 13.154 | 10.545 | 10.47
