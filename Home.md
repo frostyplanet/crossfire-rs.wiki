@@ -4,7 +4,7 @@ Welcome to the crossfire-rs wiki!
 
 # Test
 
-Github action schedules test at 05::00 Am every day. The test set takes 13min to complete.
+Github action schedules `make test` every 5 hours. The test set takes 13min to complete.
 
 # Benchmark
 
