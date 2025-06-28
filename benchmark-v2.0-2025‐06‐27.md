@@ -28,8 +28,8 @@ The measurement unit is million elements per second.
 
 **mpmc ubounded_async** | | 2x2 | 4x4 | 8x8 | 16x16 
 -- | -- | -- | -- | -- | --
-crossfire::mpmc (Me/s) | | 14.332 | 12.457 | 12.216 | 12.818 
-flume (Me/s) | |4.7015 | 3.1206 | 3.0562 | 2.9572  
+crossfire::mpmc (Me/s) |15.691 | 14.332 | 12.457 | 12.216 | 12.818 
+flume (Me/s) |7.9879 |4.7015 | 3.1206 | 3.0562 | 2.9572  
   |   |   |   |   |  
 **mpsc unbounded_async** | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 crossfire::mpmc (Me/s) | 15.691 | 14.455 | 13.154 | 10.545 | 10.47
@@ -50,8 +50,8 @@ crossfire::spsc (Me/s) | 0.15373 |   |   |   |  
 flume (Me/s) | 0.17626 | 0.24744  | 0.42052   | 0.56692   | 0.533564 
   |   |   |   |   |  
 **mpmc bounded_async (size 100)** |   | 2x2 | 4x4 | 8x8 | 16x16
-crossfire::mpmc (Me/s) |   | 8.8728 | 7.6762 | 7.4087 | 7.4475
-flume (Me/s) |   | 4.1362 | 2.685 | 2.3369 | 2.2937
+crossfire::mpmc (Me/s) | 10.639  | 8.8728 | 7.6762 | 7.4087 | 7.4475
+flume (Me/s) | 7.9879  | 4.1362 | 2.685 | 2.3369 | 2.2937
   |   |   |   |   |  
 **mpmc bounded_sync (size 100)** |   | 2x2 | 4x4 | 8x8 | 16x16
 crossbeam (Me/s) |   | 14.199 | 15.507 | 13.926 | 8.9083
