@@ -19,7 +19,7 @@ I created an issue in the official Rust repo <https://github.com/rust-lang/rust/
 
 - On Poll::Ready returns, Future will not be called again, and will be dropped.
 
-# Regarding Future aborts
+# Future aborts
 
 - On Future being aborted (things like futures abortable or tokio::time::timeout), the future will be dropped.
 
@@ -27,7 +27,7 @@ I created an issue in the official Rust repo <https://github.com/rust-lang/rust/
 
 - When you use Timeout to wrap a Future, I think timeout or ready checking on the poller side is sequential. So it's possible to ensure your message is not lost due to a timeout occurring. Most async channel implementations do not specify this behavior. 
 
-# Regarding multiplex of multiple Futures
+# Multiplex of multiple Futures
 
 - When you write one parent Future combining multiple children Futures, you can poll the included Futures in a certain order (some event prioritizing others), or randomized order (to ensure fairness). Eventually, only one condition can be returned by the parent Poll. Other children Future's condition might also be ready but ignored. This might be viewed as aborts. (Refer to the section before)
 
