@@ -8,7 +8,8 @@ On 2020.06.29, I turned this piece of code into open source and posted on <https
 
 # Test
 
-Github action schedules `make test` every 5 hours. The test set takes 13min to complete.
+Github action schedules `make test` and `make test_release` every 5 hours. `make test` set takes 13min to complete.
+ `make test_release` takes 4min to complete ( with --release enables compiler optimization, concurrency in pressure test might be different) 
 
 # Benchmark
 
