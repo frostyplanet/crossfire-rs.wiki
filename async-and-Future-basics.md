@@ -18,3 +18,5 @@ I created an issue in the official Rust repo <https://github.com/rust-lang/rust/
 - So that inside Drop, no matter after ready or aborted, you should clean up some resources. 
 
 - When you use Timeout to wrap a Future, I think timeout or ready checking on the poller side is sequential. So it's possible to ensure your message is not lost due to a timeout occurring. Most async channel implementations do not specify this behavior. 
+
+- Whether or not the same Waker can be registered and `wake()` twice, the behavior is not specified by the async runtime, nor by the official document. I observe that the memory address of Wakers created by the same Future is the same. But you should not rely on this unspecified behavior.
