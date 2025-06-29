@@ -6,7 +6,7 @@ I started the original demo in our internal shared library on 2019.10. Because a
 
 On 2020.06.29, I turned this piece of code into open source and posted on <https://www.reddit.com/r/rust/comments/hi9vhj/crossfire_yet_another_async_mpmcmpsc_based_on/>. Since there were other async MPMC implementations around, it did not get much attention. Nevertheless, this project was heavily used in our distributed storage, and the algorithm showed reliability. In v2.0, the code was refactored to be more readable and concise, and it shows you the basic considerations of turning sync code into async. 
 
-These are the rules we follow while developing crossfire [Async-and-Future-basics].
+These are the rules we follow while developing crossfire [Async-and-Future-basics](Async-and-Future-basics).
 
 # Test
 
