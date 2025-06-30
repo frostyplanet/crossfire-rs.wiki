@@ -3,7 +3,7 @@ I created an issue in the official Rust repo <https://github.com/rust-lang/rust/
 
 # Async runtime related
 
-- Waker is a token to register events to your event manager (timer, io poller, or synchronize counterpart), most likely a heap structure. What's inside and the relationship to RawWaker, the document is not clear enough, you can ignore the details if not trying to implement an async runtime.
+- Waker is a token to register events to your event manager (timer, io poller, or synchronize counterpart), most likely a heap structure. What's inside and the relationship to RawWaker, the document is not clear enough; you can ignore the details if not trying to implement an async runtime. std::task::Waker is a 16B size structure, which is larger than a pointer.
 
 - Whether or not the same Waker can be registered and `wake()` twice, the behavior is not specified by the async runtime, nor by the official document. I observe that the memory address of Wakers created by the same Future is the same. But you should not rely on this unspecified behavior.
 
