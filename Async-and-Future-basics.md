@@ -13,7 +13,7 @@ I created an issue in the official Rust repo <https://github.com/rust-lang/rust/
 
 # On avoiding deadlocks
 
-- Before your Future goes to sleep, you register a Waker. And your counterpart may set the condition. These two operations may happen at the same time. If you decide to go the lockless way, you should check the condition twice before and after registering the Waker; otherwise, you will get a deadlock. (The counterpart might not see the Waker).
+- Before your Future goes to sleep, you register a Waker. And your counterpart may set the condition. These two operations may happen at the same time. If you decide to go the lockless way, you should check the condition after registering the Waker; otherwise, you will get a deadlock. (The counterpart might not see the Waker). But doing register -> try also means there will be a meaningless Waker left to clean up, you should consider in the aspect of algorithmic.
 
 - If your Future is woken and the condition is ready, you miss it because of forgetting to check, your Future will not be woken again. This will incur a deadlock. 
 
