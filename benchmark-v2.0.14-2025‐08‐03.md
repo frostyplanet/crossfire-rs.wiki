@@ -5,6 +5,7 @@
 - Intel(R) Core(TM) i7-8550U 4 cores with 8 hyper-threads, turbo boost on
 - Ubuntu 24.04
 - rust 1.87.0
+- tokio 1.47.0
 - crossbeam v0.8.4
 - flume 0.11.1
 - kanal 0.1.1
