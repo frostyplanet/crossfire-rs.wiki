@@ -68,7 +68,7 @@ kanal |   | 19.235 | 14.868 | 13.537 | 13.014
 
 ## blocking context
 
-crossfire re-exported blocking context API from crossbeam.
+NOTE: crossfire v2.0.X re-exported blocking context API from crossbeam.
 
 ### bounded size 1 blocking
 
@@ -111,4 +111,4 @@ kanal |   | 26.063 | 20.549 | 21.13 | 15.569
 
 - crossfire bounded channel optimised a lot during v2.0.5 & v2.0.7, exceeded the scores of kanal. 
 
-- kanal unbounded channel might grow the allocation aggressively, a bit faster than crossfire/crossbeam.
+- kanal unbounded channel might grow the allocation aggressively, without shrinking, a bit faster than crossfire/crossbeam.
