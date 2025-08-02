@@ -109,6 +109,6 @@ kanal |   | 26.063 | 20.549 | 21.13 | 15.569
 
 - crossfire v2.0.14 optimised size 1 with backoff, reached the same level of blocking context as crossbeam, and exceeded flume or kanal.
 
-- crossfire bounded channel optimised a lot during v2.0.5 & v2.0.7, exceeded the scores of kanal. 
+- crossfire bounded channel optimised a lot during v2.0.5 & v2.0.7, 2 times faster than v2.0.0, already exceeded the scores of kanal. 
 
 - kanal unbounded channel might grow the allocation aggressively, without shrinking, a bit faster than crossfire/crossbeam.
