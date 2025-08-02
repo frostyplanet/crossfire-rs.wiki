@@ -35,33 +35,39 @@ flume | | 4.1362 | 2.685 | 2.3369 | 2.2937
 
 ### Bounded size 1 async
 
+unit: million/s
+
 mpsc bounded_async (size 1) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
-crossfire::mpmc (Me/s) | 5.0778 | 4.5659 | 5.928 | 5.2751 | 5.2382
-crossfire::mpsc (Me/s) | 5.1416 | 5.2351 | 5.9974 | 5.2129 | 5.304
-crossfire::spsc (Me/s) | 5.2958 |   |   |   |  
-flume (Me/s) | 0.17626 | 0.24744 | 0.42052 | 0.56692 | 0.53564
+crossfire::mpmc  | 5.0778 | 4.5659 | 5.928 | 5.2751 | 5.2382
+crossfire::mpsc | 5.1416 | 5.2351 | 5.9974 | 5.2129 | 5.304
+crossfire::spsc  | 5.2958 |   |   |   |  
+flume  | 0.17626 | 0.24744 | 0.42052 | 0.56692 | 0.53564
 kanal | 0.32333 | 0.38732 | 0.55014 | 0.84246 | 0.70997
 
 ![mpsc bounded size 1 async ](images/benchmark-2.0.14-2025-08-03/mpsc_size_1_async.png)
 
 ### Unbounded async
 
+unit: million/s
+
 mpsc unbounded_async | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
-crossfire::mpmc (Me/s) | 19.823 | 22.527 | 20.89 | 17.932 | 18.442
-crossfire::mpsc (Me/s) | 20.357 | 22.222 | 20.884 | 18.726 | 18.392
-crossfire::spsc (Me/s) | 20.478 |   |   |   |  
-flume (Me/s) | 7.9879 | 8.186 | 6.2164 | 5.0646 | 5.0781
+crossfire::mpmc  | 19.823 | 22.527 | 20.89 | 17.932 | 18.442
+crossfire::mpsc  | 20.357 | 22.222 | 20.884 | 18.726 | 18.392
+crossfire::spsc  | 20.478 |   |   |   |  
+flume  | 7.9879 | 8.186 | 6.2164 | 5.0646 | 5.0781
 kanal | 23.312 | 24.798 | 23.36 | 21.38 | 22.114
 
 
 ![mpsc unbounded async](images/benchmark-2.0.14-2025-08-03/mpsc_unbounded_async.png)
 
+unit: million/s
+
 mpmc ubounded_async |   | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | -- | --
-crossfire::mpmc (Me/s) |   | 24.809 | 19.806 | 19.05 | 19.308
-flume (Me/s) |   | 4.7015 | 3.1206 | 3.0562 | 2.9572
+crossfire::mpmc |   | 24.809 | 19.806 | 19.05 | 19.308
+flume |   | 4.7015 | 3.1206 | 3.0562 | 2.9572
 kanal |   | 19.235 | 14.868 | 13.537 | 13.014
 
 ![mpmc unbounded async](images/benchmark-2.0.14-2025-08-03/mpmc_unbounded_async.png)
@@ -73,12 +79,16 @@ NOTE: crossfire v2.0.X re-exported blocking context API from crossbeam.
 
 ### bounded size 1 blocking
 
+unit: million/s
+
 mpsc bounded_sync (size 1) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossbeam | 4.8835 | 4.8182 | 6.3623 | 5.3511 | 4.8268
 kanal | 2.8673 | 3.1613 | 2.2197 | 1.205 | 0.81686
 
 ### bounded size 100 blocking
+
+unit: million/s
 
 mpsc bounded_sync (size 100) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
@@ -93,6 +103,8 @@ kanal |   | 6.069 | 7.1058 | 6.5273 | 6.2235
 flume |   | 4.4146 | 2.568 | 1.8669 | 1.4746
 
 ### unbounded blocking
+
+unit: million/s
 
 mpsc unbounded_sync | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
