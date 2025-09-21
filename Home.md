@@ -10,8 +10,7 @@ These are the rules we follow while developing crossfire [Async-and-Future-basic
 
 # Test
 
-Github action schedules `make test` and `make test_release` every 5 hours. `make test` set takes 13min to complete.
- `make test_release` takes 4min to complete ( with --release enables compiler optimization, concurrency in pressure test might be different) 
+ 
 
 # Benchmark
 
