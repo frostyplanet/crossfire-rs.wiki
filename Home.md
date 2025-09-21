@@ -15,6 +15,8 @@ Github action schedules `make test` and `make test_release` every 5 hours. `make
 
 # Benchmark
 
-[v2.0.0-2025-06-27](benchmark-v2.0-2025‐06‐27)
+[2.1.0 vs. 2.0.26 2025-09-21](benchmark-crossfire-v2.1.0-vs-v2.0.26-2025‐09‐21)
 
-[v2.0.14-2025-08-03](benchmark-v2.0.14-2025‐08‐03)
+[2.0.14 2025-08-03](benchmark-v2.0.14-2025‐08‐03)
+
+[2.0.0 2025-06-27](benchmark-v2.0-2025‐06‐27)
