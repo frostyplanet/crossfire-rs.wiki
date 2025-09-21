@@ -24,7 +24,7 @@ This time, we have added benchmark results of tokio::mpsc and async-channel.
 
 unit: million/s
 
-mpsc bounded_async_tokio (size 100) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1 
+mpsc bounded size 100 tokio | 1x1 | 2x1 | 4x1 | 8x1 | 16x1 
 -- | -- | -- | -- | -- | -- 
 crossfire::spsc (v2.1.0) | 37.116 |   |   |   |   
 crossfire::mpsc (v2.1.0) | 36.488 | 38.821 | 38.591 | 35.093 | 33.811   
@@ -40,7 +40,7 @@ tokio | 6.4089 | 5.9596 | 4.847 | 3.4356 | 2.6008  
 
 ![mpsc bounded size 100 tokio ](images/benchmark-2.1.0-2025-09-21/mpsc_size_100_tokio.png)
 
-mpmc bounded_async_tokio (size 100) |  2x2 | 4x4 | 8x8 | 16x16
+mpmc bounded size 100 tokio |  2x2 | 4x4 | 8x8 | 16x16
 -- |  -- | -- | -- | --
 crossfire::mpmc (v2.1.0) | 36.566 | 33.565 | 29.185 | 29.388
 crossfire::mpmc (v2.0.26) | 29.573 | 25.409 | 19.694 | 19.868
@@ -55,7 +55,7 @@ async-channel  | 5.677 | 4.9866 | 3.9711 | 3.764
 
 unit: million/s
 
-mpsc bounded_async_tokio (size 1) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+mpsc bounded size 1 tokio | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossfire::spsc (v2.1) | 5.4666 |   |   |   |  
 crossfire::mpsc (v2.1) | 5.4725 | 5.3884 | 5.3196 | 5.4943 | 6.419
@@ -72,7 +72,7 @@ async-channel | 0.108 | 0.091666 | 0.082779 | 0.08482 | 0.085164
 
 unit: million/s
 
-mpsc unbounded_async_tokio | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+mpsc unbounded tokio | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossfire::spsc (v2.1.0) | 35.26 |   |   |   |  
 crossfire::mpsc (v2.1.0)| 35.54 | 37.859 | 35.043 | 35.707 | 35.451
@@ -91,7 +91,7 @@ tokio | 5.1505 | 5.8724 | 8.1421 | 8.1421 | 7.9821
 
 unit: million/s
 
-mpmc ubounded_async_tokio |   | 2x2 | 4x4 | 8x8 | 16x16
+mpmc ubounded tokio |   | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | -- | --
 crossfire::mpmc  (v2.1.0) |   | 36.787 | 34.391 | 34.438 | 34.026
 crossfire::mpmc (v2.0.26) |   | 29.6 | 28.002 | 27.229 | 27.643 |   
@@ -108,7 +108,7 @@ async-channel |   | 4.9271 | 4.5423 | 4.1087 | 4.3246
 ### bounded size 100 blocking
 
 unit: million/s
-mpsc bounded_sync (size 100) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+mpsc bounded size 100 blocking | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossfire::spsc | 50.297 |   |   |   |  
 crossfire::mpsc | 49.308 | 50.976 | 47.487 | 43.966 | 39.538
@@ -119,7 +119,7 @@ flume | 13.132 | 8.0159 | 3.3441 | 1.0544 | 0.51756
 
 ![mpsc bounded size 100 blocking](images/benchmark-2.1.0-2025-09-21/mpsc_size_100_sync.png)
 
-mpmc bounded_sync (size 100)  | 2x2 | 4x4 | 8x8 | 16x16
+mpmc bounded size 100 blocking  | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | --
 crossfire::mpmc | 49.187 | 46.557 | 28.752 | 15.906
 crossbeam   | 33.082 | 26.475 | 19.569 | 13.245
@@ -132,7 +132,7 @@ flume  | 6.8004 | 3.775 | 2.5744 | 2.0051
 
 unit: million/s
 
-mpsc bound_sync (size 1) | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+mpsc bounded size 1 blocking | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossfire::spsc | 4.3325 |   |   |   |  
 crossfire::mpsc | 4.3841 | 4.5029 | 5.2273 | 4.2731 | 4.4604
@@ -147,7 +147,7 @@ flume | 0.4225 | 0.50063 | 0.55053 | 0.39121 | 0.30535
 
 unit: million/s
 
-mpsc unbounded_sync | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
+mpsc unbounded blocking | 1x1 | 2x1 | 4x1 | 8x1 | 16x1
 -- | -- | -- | -- | -- | --
 crossfire(spsc) | 40.057 |   |   |   |  
 crossfire(mpsc) | 40.259 | 39.197 | 38.479 | 37.964 | 37.871
@@ -158,7 +158,7 @@ flume | 12.445 | 10.086 | 9.1263 | 7.3567 | 7.2426
 
 ![mpsc unbounded blocking](images/benchmark-2.1.0-2025-09-21/mpsc_unbounded_sync.png)
 
-mpmc unbounded_sync  | 2x2 | 4x4 | 8x8 | 16x16
+mpmc unbounded blocking  | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | --
 crossfire(mpmc)  | 39.022 | 37.306 | 38.913 | 30.729
 crossbeam  | 40.445 | 37.37 | 39.01 | 38.949
