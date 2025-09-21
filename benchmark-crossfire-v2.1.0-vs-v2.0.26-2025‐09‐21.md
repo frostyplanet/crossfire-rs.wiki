@@ -5,7 +5,9 @@
 Due to the removal of the unnecessary atomic counter in the benchmark function, all scores are higher than the previous benchmarks.
 So we rerun benchmarks for v2.0 (v2.0.26), to know how much performance boost in v2.1.
 
-In the charted image, "crossfire" is v2.1.0 (v2.0.26 scores has been excluded)
+In the charted image, "crossfire" is v2.1.0 (v2.0.26 scores has been excluded).
+
+This time, we have added benchmark results of tokio::mpsc and async-channel. 
 
 ## Platform
 
@@ -36,7 +38,7 @@ async-channel | 6.0784 | 5.5772 | 5.0109 | 4.2245 | 3.6917   
 tokio | 6.4089 | 5.9596 | 4.847 | 3.4356 | 2.6008   
 
 
-![mpsc bounded size 100 async ](images/benchmark-2.1.0-2025-09-21/mpsc_size_100_async.png)
+![mpsc bounded size 100 tokio ](images/benchmark-2.1.0-2025-09-21/mpsc_size_100_tokio.png)
 
 mpmc bounded_async_tokio (size 100) |  2x2 | 4x4 | 8x8 | 16x16
 -- |  -- | -- | -- | --
@@ -47,7 +49,7 @@ flume  | 5.5305 | 3.8072 | 3.1198 | 2.8173
 async-channel  | 5.677 | 4.9866 | 3.9711 | 3.764
 
 
-![mpmc bounded size 100 async ](images/benchmark-2.1.0-2025-09-21/mpmc_size_100_async.png)
+![mpmc bounded size 100 tokio ](images/benchmark-2.1.0-2025-09-21/mpmc_size_100_tokio.png)
 
 ### Bounded size 1 async
 
@@ -64,7 +66,7 @@ async-channel | 0.108 | 0.091666 | 0.082779 | 0.08482 | 0.085164
 
 (The result of v2.0.26 is roughly the same as v2.1.0)
 
-![mpsc bounded size 1 async ](images/benchmark-2.1.0-2025-09-21/mpsc_size_1_async.png)
+![mpsc bounded size 1 tokio ](images/benchmark-2.1.0-2025-09-21/mpsc_size_1_tokio.png)
 
 ### Unbounded async
 
@@ -85,7 +87,7 @@ tokio | 5.1505 | 5.8724 | 8.1421 | 8.1421 | 7.9821
 
 
 
-![mpsc unbounded async](images/benchmark-2.1.0-2025-09-21/mpsc_unbounded_async.png)
+![mpsc unbounded async](images/benchmark-2.1.0-2025-09-21/mpsc_unbounded_tokio.png)
 
 unit: million/s
 
@@ -98,7 +100,7 @@ flume |   | 7.4458 | 4.3728 | 4.3213 | 4.5644
 async-channel |   | 4.9271 | 4.5423 | 4.1087 | 4.3246
 
 
-![mpmc unbounded async](images/benchmark-2.1.0-2025-09-21/mpmc_unbounded_async.png)
+![mpmc unbounded async](images/benchmark-2.1.0-2025-09-21/mpmc_unbounded_tokio.png)
 
 
 ## blocking context
@@ -115,6 +117,7 @@ crossbeam | 30.81 | 31.817 | 28.523 | 33.881 | 33.278
 kanal | 24.679 | 30.299 | 23.54 | 18.938 | 17.71
 flume | 13.132 | 8.0159 | 3.3441 | 1.0544 | 0.51756
 
+![mpsc bounded size 100 blocking](images/benchmark-2.1.0-2025-09-21/mpsc_size_100_sync.png)
 
 mpmc bounded_sync (size 100)  | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | --
@@ -123,6 +126,7 @@ crossbeam   | 33.082 | 26.475 | 19.569 | 13.245
 kanal  | 16.104 | 20.459 | 7.9588 | 9.6356
 flume  | 6.8004 | 3.775 | 2.5744 | 2.0051
 
+![mpmc bounded size 100 blocking](images/benchmark-2.1.0-2025-09-21/mpmc_size_100_sync.png)
 
 ### bounded size 1 blocking
 
@@ -137,6 +141,7 @@ crossbeam | 4.8877 | 4.7712 | 5.5047 | 5.5022 | 5.8586
 kanal | 2.7992 | 2.9495 | 2.4648 | 1.6127 | 1.4414
 flume | 0.4225 | 0.50063 | 0.55053 | 0.39121 | 0.30535
 
+![mpsc bounded size 1 blocking](images/benchmark-2.1.0-2025-09-21/mpsc_size_1_sync.png)
 
 ### unbounded blocking
 
@@ -151,6 +156,8 @@ crossbeam | 28.095 | 41.119 | 38.08 | 39.705 | 39.771
 kanal | 28.146 | 39.225 | 37.825 | 23.933 | 24.65
 flume | 12.445 | 10.086 | 9.1263 | 7.3567 | 7.2426
 
+![mpsc unbounded blocking](images/benchmark-2.1.0-2025-09-21/mpsc_unbounded_sync.png)
+
 mpmc unbounded_sync  | 2x2 | 4x4 | 8x8 | 16x16
 -- | -- | -- | -- | --
 crossfire(mpmc)  | 39.022 | 37.306 | 38.913 | 30.729
@@ -158,7 +165,7 @@ crossbeam  | 40.445 | 37.37 | 39.01 | 38.949
 kanal  | 17.218 | 21.637 | 22.024 | 14.515
 flume  | 8.1359 | 4.8267 | 4.1219 | 4.2847
 
-
+![mpmc unbounded blocking](images/benchmark-2.1.0-2025-09-21/mpmc_unbounded_sync.png)
 
 ## Problem and Analysis
 
