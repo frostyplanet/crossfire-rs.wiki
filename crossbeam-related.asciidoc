@@ -1,6 +1,4 @@
-# crossbeam
-
-## Understanding to crossbeam algorithm
+## Understanding the crossbeam algorithm
 
 
 ## Modification to crossbeam
@@ -11,7 +9,7 @@ The code of ArrayQueue is copied within this library, under the [path](https://g
 
 There are some modifications to ArrayQueue:
 
-1. Unused methods is removed (like `force_push()`)
+1. Unused methods are removed (like `force_push()`)
 
 2. Change the type `T` into *const T in push(), in order to reduce moving cost when the channel is full.
 
@@ -23,10 +21,10 @@ There are some modifications to ArrayQueue:
 
 https://github.com/frostyplanet/crossfire-rs/blob/151a2fba1096e58474cd1c22dae48aeb2f0eed18/src/crossbeam/array_queue.rs#L156
 
-It's purpose is just to combine is_full() and try_send() into one call. We use this method to double check the full condition.
+Its purpose is just to combine is_full() and try_send() into one call. We use this method to double-check the full condition.
 There are three possible return conditions:  full / send_ok / uncertain (need more spinning)
 There's a high chance of sending successfully if the channel is not full.
-Note that it will the same ordering as the original `is_full()`
+Note that it has the same ordering as the original `is_full()`
 ```
 let tail = self.tail.load(Ordering::SeqCst); 
 let head = self.head.load(Ordering::SeqCst);
