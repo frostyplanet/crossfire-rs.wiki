@@ -9,17 +9,15 @@ The code of ArrayQueue is copied within this library, under the [path](https://g
 
 There are some modifications to ArrayQueue:
 
-1. Unused methods are removed (like `force_push()`)
+1). Unused methods are removed (like `force_push()`)
 
-2. Change the type `T` into *const T in push(), in order to reduce moving cost when the channel is full.
+2). Change the type `T` into *const T in push(), in order to reduce moving cost when the channel is full.
 
- The `push()` method is renamed to [push_with_ptr()](https://github.com/frostyplanet/crossfire-rs/blob/151a2fba1096e58474cd1c22dae48aeb2f0eed18/src/crossbeam/array_queue.rs#L229)
+The `push()` method is renamed to [push_with_ptr()](https://github.com/frostyplanet/crossfire-rs/blob/151a2fba1096e58474cd1c22dae48aeb2f0eed18/src/crossbeam/array_queue.rs#L229)
  
- (`crossbeam-channel` has similar ideas; they also maintained a duplicated implementation to ArrayQueue, by splitting the try_send into two steps <https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/flavors/array.rs#L319>)
+`crossbeam-channel` has similar ideas. They also maintained a duplicated implementation to ArrayQueue, by splitting the [try_send](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/flavors/array.rs#L319) into two steps 
 
-3. Add a method try_push_oneshot()
-
-https://github.com/frostyplanet/crossfire-rs/blob/151a2fba1096e58474cd1c22dae48aeb2f0eed18/src/crossbeam/array_queue.rs#L156
+3). Add a new method [try_push_oneshot()](<a href="https://github.com/frostyplanet/crossfire-rs/blob/151a2fba1096e58474cd1c22dae48aeb2f0eed18/src/crossbeam/array_queue.rs#L156">)
 
 Its purpose is just to combine is_full() and try_send() into one call. We use this method to double-check the full condition.
 There are three possible return conditions:  full / send_ok / uncertain (need more spinning)
