@@ -2,7 +2,7 @@
 
 
 ## Modification to crossbeam
-While Crossfire 2.1 has dropped the dependency on crossbeam-channel, because the notification layer in it is not used by us.
+Crossfire 2.1 has dropped the dependency on crossbeam-channel, because the notification layer in it is not used by us.
 This removes the extra cost in waker registry iteration when each time try_send() / try_recv(). 
 
 The code of ArrayQueue is copied within this library, under the [path](https://github.com/frostyplanet/crossfire-rs/blob/master/src/crossbeam/array_queue.rs)
