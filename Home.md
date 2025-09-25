@@ -18,7 +18,7 @@ Within the lifecycle of v2.0, I did these things:
 
 * Some simple but very effective optimizations to the waker registry, led to 2x performance increase.
 
-* Refine the API for customized future，moved the poll_XX function into stream and sink, for safety (v2.0.20).
+* Refine the API for customized future，moved the poll_XX function into stream and sink, to prevent misuse (v2.0.20).
 
 * Adding test and fixing atomic ordering for Arm. （Although some problem inside Tokio is not discovered until I start testing v2.1）
 
