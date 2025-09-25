@@ -37,17 +37,18 @@ Flume is known for rendezvous queues and no safe code implementation. Initially 
 
 Kanal is very popular, probably due to aggressive idea like **direct-stack copying.**
 
-I can understand that it's the ultimate optimization to channel based on locks. Sender will pop a receiver handle and unlock, move message directly to the receiver and wake it. It can reduce the time holding lock, and skip the cost of message brokering in channel.
-Receivers will try to move message from a pending sender to the channel in on_recv().
+I agree that it's the ultimate optimization to channel based on locks. Sender will pop a receiver handle and unlock, move the message directly to the receiver, and wake it. It can reduce the time holding a lock, and skip the cost of message brokering in the channel.
+Receivers will try to move the message from a pending sender to the channel in on_recv().
 It might reduce the cost of context switch by doing more jobs within the lock. 
 
 But this optimization came with a cost. It just makes async API not **cancellation-safe**, users might get unexpected results when using selection macros and timeout wrapper. They might miss the warning without looking closely at the document.
 
-I have implemented direct-copy in crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no difference :(
+I have implemented direct-copy in Crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no difference :(
 
 I think the reasons are the following:
 
-* Being a lockless channel, the sender operations and receiver operations actually run in parallel. The benefit of direct-copy in locked structure is certainty; but in lockless channel, when on_recv() tries to do direct copy, there is a chance that the channel is full, than it need to fallback to logic without direct copy (the only thing to do is to wake the sender). 
+* The benefit of direct-copy in locked structure is certainty.
+But in a lockless channel, the sender operations and receiver operations actually run in parallel. When on_recv() tries to do direct-copy, there is a chance that the channel is full, then it falls back to logic without direct copy (the only thing to do is to wake the sender). 
 
 * The chance for sender to poll a receiver waker is small, because for a bounded channel with enough buffer, and both sides are busy spinning, most of the time waker registry is empty. So there's no difference in benchmark scores.
 
