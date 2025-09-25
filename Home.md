@@ -35,7 +35,7 @@ Flume is known for rendezvous queues and no safe code implementation. Initially 
 
 ## Kanal 
 
-Kanal is very popular, probably due to aggressive idea like "direct-stack copying".
+Kanal is very popular, probably due to aggressive idea like **direct-stack copying.**
 
 I can understand that it's the ultimate optimization to channel based on locks. Sender will pop a receiver handle and unlock, move message directly to the receiver and wake it. It can reduce the time holding lock, and skip the cost in message brokering in channel.
 Receiver will try to move message from a pending sender to the channel after it reads the message from the channel.
