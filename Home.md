@@ -18,7 +18,7 @@ Within the lifecycle of v2.0, I did these things:
 
 * Some simple but very effective optimizations to the waker registry, led to 2x performance increase.
 
-* Refine the API for customized polling future， for safe use (v2.0.20).
+* Refine the API for customized future，moved the poll_XX function into stream and sink, for safety (v2.0.20).
 
 * Adding test and fixing atomic ordering for Arm. （Although some problem inside Tokio is not discovered until I start testing v2.1）
 
@@ -31,14 +31,38 @@ each time a sender or receiver accesses the shared state of the channel, it prev
 
 ## Flume
 
-Flume is known for rendezvous queues and no safe code implementation. Initially claimed to be faster than Crossbeam, but I failed to reproduce their claim, it's been in maintenance mode. Feature like async timeout is missing. 
+Flume is known for rendezvous queues and no safe code implementation. Initially claimed to be faster than Crossbeam, but I failed to reproduce their claim, it's been in maintenance mode. Async timeout API is not provided. 
 
 ## Kanal 
 
-Kanal is very popular, probably due to aggressive idea like "direct-stack copying". 
+Kanal is very popular, probably due to aggressive idea like "direct-stack copying".
+
+I can understand that it's the ultimate optimization to channel based on locks. Sender will pop a receiver handle and unlock, move message directly to the receiver and wake it. It can reduce the time holding lock, and skip the cost in message brokering in channel.
+Receiver will try to move message from a pending sender to the channel after it reads the message from the channel.
+It might reduce the cost of context switch by doing more jobs within the lock. 
+
+But this optimization came with a cost. It just makes async API not **cancellation-safe**, users might get unexpected results when using selection macros and timeout wrapper. They might miss the warning without looking closely at the document.
+
+I have implemented direct-copy in crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no difference :(
+Therefor I realize the reason:
+
+* Being a lockless channel, the sender operations and receiver operations actually run in parallel. The benefit of direct-copy in locked structure is certainty; but in lockless channel, when on_recv() tries to do direct copy, there is a chance that the channel is full, than it need to fallback to logic without direct copy (the only thing to do is to wake the sender). 
+
+* The chance to poll a receiver waker is small, because for a bounded channel with enough buffer, most of the time waker registry is empty.
+
+* When on_recv() doing direct copy, instead of returning to do the message handle logic that it is supposed to do, the receiver wastes time in copying message to the channel for an unrelated sender-side waker. This is bad for latency when the number of senders and receivers is balanced.
+
+So in the end, I removed the direct-copy code in async context, to make sure our API is cancellation-safe. While in blocking context, direct-copy is made optional, only enable when the sender-side is congested. Performance benefit is observed in the one-core VPS scenario.
 
 ## Crossbeam
 
+Previously, I thought the speed of Crossbeam is the ceiling, since Crossfire is based on Crossbeam.
+Because one goal in V2.1 is to make async waker into first-class citizen, the same as thread context,
+I read the code of crossbeam-channel, and found the difference, that the initial idea of Crossfire is notify_one during on_send()/on_recv(),
+but crossbeam-channel is [notify_all](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L142).
+This is our advantage in potential performance, although there's more state in crossfire to prevent starvation.
+
+And after the removal of crossbeam-channel, I found that our async performance is better than 2.0 because no more extra cost in [waker](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L28). It's always empty in 2.0 async context.
 
 # V2.1 internal details
 
