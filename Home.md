@@ -48,7 +48,7 @@ Therefor I realize the reason:
 
 * Being a lockless channel, the sender operations and receiver operations actually run in parallel. The benefit of direct-copy in locked structure is certainty; but in lockless channel, when on_recv() tries to do direct copy, there is a chance that the channel is full, than it need to fallback to logic without direct copy (the only thing to do is to wake the sender). 
 
-* The chance to poll a receiver waker is small, because for a bounded channel with enough buffer, most of the time waker registry is empty.
+* The chance for sender to poll a receiver waker is small, because for a bounded channel with enough buffer, and both sides are busy spinning, most of the time waker registry is empty. So there's no difference in benchmark scores.
 
 * When on_recv() doing direct copy, instead of returning to do the message handle logic that it is supposed to do, the receiver wastes time in copying message to the channel for an unrelated sender-side waker. This is bad for latency when the number of senders and receivers is balanced.
 
