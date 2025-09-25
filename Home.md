@@ -63,7 +63,7 @@ I read the code of crossbeam-channel, and found the difference, that the initial
 but crossbeam-channel is [notify_all](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L142).
 This is our advantage in potential performance, although there's more state in crossfire to prevent starvation.
 
-And after the removal of crossbeam-channel, I found that our async performance is better than 2.0 because no more extra cost in [waker](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L28). It's always empty in 2.0 async context.
+And after the removal of crossbeam-channel, I found that our async performance is better than 2.0, because [waker](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L28) was always empty in async context, and now there's no more extra cost in it. 
 
 # V2.1 internal details
 
