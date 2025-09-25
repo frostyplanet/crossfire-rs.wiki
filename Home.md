@@ -1,6 +1,6 @@
 Welcome to the crossfire-rs wiki!
 
-# Concept
+# History of the project
 
 I started the original demo in our internal shared library on 2019.10. Because async/await was relatively new at that time. There was no other option to get an MPMC channel supporting async, so I decided to create a wrapper on crossbeam, which provides lockless MPMC. The basic idea is to wrap Waker in Arc and post to the other side by a channel, so that pending coroutines will be woken by on_send() and on_recv(). 
 
@@ -8,9 +8,17 @@ On 2020.06.29, I turned this piece of code into open source and posted on <https
 
 These are the rules we follow while developing crossfire [Async-and-Future-basics](Async-and-Future-basics).
 
+# V2.1 compared to other channels
+
+# V2.1 internal details
+
+[Crossbeam algorithm](crossbeam-related)
+
+[State transfer explained](state-transfer) 
+
 # Test
 
- 
+We have a large test suite with various async runtimes and CPU arches, refer to the [Test Status](https://github.com/frostyplanet/crossfire-rs?tab=readme-ov-file#test-status) section in README.
 
 # Benchmark
 
