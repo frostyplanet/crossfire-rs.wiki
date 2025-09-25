@@ -44,7 +44,8 @@ It might reduce the cost of context switch by doing more jobs within the lock.
 But this optimization came with a cost. It just makes async API not **cancellation-safe**, users might get unexpected results when using selection macros and timeout wrapper. They might miss the warning without looking closely at the document.
 
 I have implemented direct-copy in crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no difference :(
-Therefor I realize the reason:
+
+I think the reasons are the following:
 
 * Being a lockless channel, the sender operations and receiver operations actually run in parallel. The benefit of direct-copy in locked structure is certainty; but in lockless channel, when on_recv() tries to do direct copy, there is a chance that the channel is full, than it need to fallback to logic without direct copy (the only thing to do is to wake the sender). 
 
