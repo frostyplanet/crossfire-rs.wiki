@@ -67,7 +67,7 @@ In pseudocode:
 }
 ```
 
-*NOTE that*: 
+**NOTE that**: 
 
 * is_full() uses two SeqCst to read tail and head,  is_empty() uses SeqCst to read head and tail in the reverse order than is_full(). SeqCst is necessary to prevent reading old value from atomic, otherwise it might lead to a deadlock.
 * Backoff is essential for performance, because the context switch cost of thread park/unpark is higher than the cost of yield.
