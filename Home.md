@@ -31,7 +31,7 @@ each time a sender or receiver accesses the shared state of the channel, it prev
 
 ## Flume
 
-Flume is known for rendezvous queues and no safe code implementation. Initially claimed to be faster than Crossbeam, but I failed to reproduce their claim, it's been in maintenance mode. Async timeout API is not provided. 
+Flume is known for rendezvous queues and no safe code implementation. Initially claimed to be faster than Crossbeam, but I failed to reproduce in our benchmarks, it's been in maintenance mode. Async timeout API is not provided. 
 
 ## Kanal 
 
@@ -65,6 +65,18 @@ but crossbeam-channel is [notify_all](https://github.com/crossbeam-rs/crossbeam/
 This is our advantage in potential performance, although there're more states in crossfire to prevent starvation.
 
 And after the removal of crossbeam-channel, I found that our async performance is better than 2.0, because [waker](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L28) was always empty in async context, and now there's no more extra cost in it. 
+
+## Single version of consumer/producer
+
+There's currently no special treatment in the underlying queue (it's possible in the future), just a special RegistrySingle. The benchmark scores showed the benefit is slight; sometimes MPMC has even more throughput than MPSC with threads more than one. For RegistrySingle, it doesn't need to cancel_waker, the memory footprint is small. 
+
+Meanwhile the safety usage should be considered for MPSC / SPSC against concurrent usage. The receiver of tokio::mpsc use `&mut`. But we want to keep it immutable to avoid borrowing issues. In V2.0, we add a phantom marker Cell to AsyncTx/AsyncRx/Tx/Rx, to prevent them from being access concurrently within `Arc`.
+
+## Unbuffered (zero-bound) channels 
+
+There are zero-bound channel in Crossbeam, Flume, and kanal, while tokio::mpsc does not support it. I was thinking [a possible implementation] (https://github.com/frostyplanet/crossfire-rs/discussions/11#discussioncomment-13814874). Because in order to achieve cancellation-safe in the async API, it might need back-and-forth ack, which is bad for performance, and not good for code simplicity. Once I created a poll to see how many people were actually interested in it https://github.com/frostyplanet/crossfire-rs/discussions/25 , it seems zero-bound channel is not as useful as they sound.  
+
+For the moment, I dropped the plan to implement this feature. If you have a different opinion, welcome to discuss.
 
 # V2.1 internal details
 
