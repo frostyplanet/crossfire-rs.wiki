@@ -36,7 +36,7 @@ The receiver side:
 
 5. when try_recv success, call `on_recv()`, in which it will call `fire()` on the sender Registry. `fire()` will `pop()` a registered SendWaker and it will perform `wake_or_copy()`  (For RecvWaker, it is `wake()`).
 
-    + If `wake_or_copy` returns `WakeResult::Send` or `WakeResult::Waked`, it will stop iteration and return;
+    + If `wake_or_copy()` or `wake()` returns `WakeResult::Send` or `WakeResult::Waked`, it will stop iteration and return;
 
     + Otherwise (WakerResult::Next, `WakerResult::Skip`), it should continue iteration with `pop()`.  
 
