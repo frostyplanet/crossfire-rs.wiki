@@ -1,5 +1,79 @@
 ## Understanding the crossbeam algorithm
 
+### ArrayQueue
+https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-queue/src/array_queue.rs
+```
+struct Slot<T> {
+    /// The current stamp.
+    /// If the stamp equals the tail, this node will be next written to. If it equals head + 1,
+    /// this node will be next read from.
+    stamp: AtomicUsize,
+    /// The value in this slot.
+    value: UnsafeCell<MaybeUninit<T>>,
+}
+pub struct ArrayQueue<T> {
+    /// The head of the queue.
+    ///
+    /// This value is a "stamp" consisting of an index into the buffer and a lap, but packed into a
+    /// single `usize`. The lower bits represent the index, while the upper bits represent the lap.
+    ///
+    /// Elements are popped from the head of the queue.
+    head: CachePadded<AtomicUsize>,
+    /// The tail of the queue.
+    ///
+    /// This value is a "stamp" consisting of an index into the buffer and a lap, but packed into a
+    /// single `usize`. The lower bits represent the index, while the upper bits represent the lap.
+    ///
+    /// Elements are pushed into the tail of the queue.
+    tail: CachePadded<AtomicUsize>,
+    /// The buffer holding slots.
+    buffer: Box<[Slot<T>]>,
+
+    /// A stamp with the value of `{ lap: 1, index: 0 }`.
+    one_lap: usize,
+}
+
+```
+
+There are two atomic `Head` and `Tail` to maintain the position of the reader and writer in the array. `stamp` atomic value in the `Slot` is to tell whether the value is written.  Both readers and writers will backoff and spin when they read an inconsistent state of `stamp`. Therefore, it serves as a fence to prevent unsafely reading from the `value`. 
+
+Only one reader can read the queue at one moment, and only one writer can write the queue at one moment.
+
+### The bounded channel
+
+https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/flavors/array.rs
+
+In pseudocode:
+```
+'MAIN: loop {
+   for some backoff retry {
+       if start_send() {
+           // content with a value position to write
+           write_value;
+           update_stamp;
+           return; 
+       }
+       backoff;
+   }
+   register_waker();
+   //examine the channel full condition.
+   if is_full() {
+        park()
+   } else {
+        cancel_waker();
+        continue 'MAIN; 
+   }
+}
+```
+NOTE that: 
+
+* is_full() use two SeqCst to read tail and head,  is_empty() uses SeqCst to read head and tail in the reverse order than is_full(). SeqCst is necessary to prevent reading old value from atomic, otherwise might lead to deadlock.
+* backoff is essential for performance, because the context switch cost of thread park/unpark is higher than the cost of yield.
+* thread::park() may be spuriously woken (just like the scheduling async runtime). It will check the status of waker; if it's not notified, sleep again.
+
+### SegQueue 
+
+My attention has not been put in SegQueue, leave this section for the future. 
 
 ## Modification to crossbeam
 Crossfire 2.1 has dropped the dependency on crossbeam-channel, because the notification layer in it is not used by us.
