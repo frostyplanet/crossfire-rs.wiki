@@ -1,6 +1,6 @@
 ## V2.1 WakerState
 
-In the waker, there were 6 states. And because direct-copy is disable for possible cancelling situations, we reduced them to 5.
+In the waker, there were 6 states. And because direct-copy is disabled for possible cancelling situations, we reduced them to 5.
 ```
 pub enum WakerState {
     Init = 0, // A temporary state, https://github.com/frostyplanet/crossfire-rs/issues/22
@@ -59,13 +59,12 @@ Consider the following scenario without `Init` state, in the case with a bounded
 ```
 (1): thread1(sender) try_send failed
 (2): thread1(sender) reg_send_async (waker1)
-(3): thread1(sender) try_send for double check Ok, but weaker is still in registry.
-(4): thread2(sender) reg_send_async (waker3)
+(3): thread1(sender) while double check with try_send SUCCESS, but waker is still in the sender Registry.
+(4): thread2(sender) reg_send_async (waker2)
 (5): thread2(sender) try_send failed (channel is full).
-(6): thread3(receiver) recv  Ok,   (channel is empty)
+(6): thread3(receiver) try_recv  SUCCESS,   (channel is empty)
 (7): thread3(receiver) on_recv,  saw  waker1. (waked=false)
 (8): thread3(receiver) waker1.wake() and returned. waked=true.
-(9): thread1(sender) tried to cancel waker1 which is registered from (2), but it has already been consumed in (7).
-(10): no more receivers will be waked to call try_recv().
-(11): thread3 will deadlock (because waker3 is not called)
+(9): thread1(sender) tried to cancel waker1, which is registered from (2), but it has already been consumed in (7).
+(10): No more receivers will call try_recv() again, but there is one sender left, thread3(sender) will hang while channel is empty (because waker2 is not called)
 ```
