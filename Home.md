@@ -43,7 +43,7 @@ It might reduce the cost of context switch by doing more jobs within the lock.
 
 But this optimization came with a cost. It just makes async API not **cancellation-safe**, users might get unexpected results when using selection macros and timeout wrapper. They might miss the warning without looking closely at the document.
 
-I have implemented direct-copy in Crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no difference :(
+I have implemented direct-copy in Crossfire V2.1, and put a lot of effort into eliminating the extra cost of a COPY state (extra state will require extra atomic OPS). After that, I run the benchmark to compare with the code without direct-copy, there's no benifts :(
 
 I think the reasons are the following:
 
