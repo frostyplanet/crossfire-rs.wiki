@@ -46,11 +46,11 @@ Let view the state transfer from the sender-side:
 
     4.3. If the channel is in an undetermined condition (for example, the `stamp` of the slot has not been updated yet), 
 
-        + optionally use `cancel_waker()` to prevent waker accumulation in the Registry (the same as 4.1) 
+      + optionally use `cancel_waker()` to prevent waker accumulation in the Registry (the same as 4.1) 
 
-        + The previously registered **waker should be dropped and not used again**, to prevent a racing condition. Because there's no guarantee that `cancel_waker()` can take the waker before consumed by the other side.
+      + The previously registered **waker should be dropped and not used again**, to prevent a racing condition. Because there's no guarantee that `cancel_waker()` can take the waker before consumed by the other side.
 
-        + then go back to step (1). 
+      + then go back to step (1). 
 
 The receiver side:
 
