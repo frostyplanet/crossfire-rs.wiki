@@ -66,5 +66,7 @@ Consider the following scenario without `Init` state, in the case with a bounded
 (7): thread3(receiver) on_recv,  saw  waker1. (waked=false)
 (8): thread3(receiver) waker1.wake() and returned. waked=true.
 (9): thread1(sender) tried to cancel waker1, which is registered from (2), but it has already been consumed in (7).
-(10): No more receivers will call try_recv() again, but there is one sender left, thread3(sender) will hang while channel is empty (because waker2 is not called)
+(10): No more receivers will call try_recv() again, 
 ```
+
+But there is one sender left after (10), thread3(sender) will hang while the channel is empty (because waker2 is not called)
