@@ -26,7 +26,7 @@ In the meantime, I started to work on V2.1 with new ideas.
 
 # V2.1 compared to other channels
 
-There are many channels based on locking, besides std and tokio. But no matter how much they have optimized for non-contenting situations,
+There are many channels based on locking, besides std and tokio. But no matter how much they have optimized for situations without contention,
 each time a sender or receiver accesses the shared state of the channel, it prevents access from the other side. So at max, they can only use one core. 
 
 ## Flume
@@ -35,7 +35,7 @@ Flume is known for rendezvous queues and no safe code implementation. Initially 
 
 ## Kanal 
 
-Kanal is very popular, probably due to aggressive idea like **direct-stack copying.**
+Kanal is very popular, probably due to aggressive idea **direct-stack copying.**
 
 I agree that it's the ultimate optimization to channel based on locks. Sender will pop a receiver handle and unlock, move the message directly to the receiver, and wake it. It can reduce the time holding a lock, and skip the cost of message brokering in the channel.
 Receivers will try to move the message from a pending sender to the channel in on_recv().
@@ -50,7 +50,7 @@ I think the reasons are the following:
 * The benefit of direct-copy in locked structure is certainty.
 But in a lockless channel, the sender operations and receiver operations actually run in parallel. When on_recv() tries to do direct-copy, there is a chance that the channel is full, then it falls back to logic without direct copy (the only thing to do is to wake the sender). 
 
-* The chance for sender to poll a receiver waker is small, because for a bounded channel with enough buffer, and both sides are busy spinning, most of the time waker registry is empty. So there's no difference in benchmark scores.
+* The chance for the senders to poll a receiver waker is small, because for a bounded channel with enough buffer, and both sides are busy spinning, most of the time waker registry is empty. So there's no difference in benchmark scores.
 
 * When on_recv() doing direct copy, instead of returning to do the message handle logic that it is supposed to do, the receiver wastes time in copying message to the channel for an unrelated sender-side waker. This is bad for latency when the number of senders and receivers is balanced.
 
