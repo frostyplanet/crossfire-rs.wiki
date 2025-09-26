@@ -18,9 +18,9 @@ Let view the state transfer from the sender-side:
 
 2. On `SendWaker` is allocated, or being popped from object pool (we reused ChannelWaker only in blocking context, no performance benefit for async context). State is set to `Init`. (Because setting this before we call reg_waker(), so it's safe to use Relaxed, which behaves just like non-atomic)
 
-3. Call Registry::reg_waker(). The Registry can be either `RegistrySingle` or `RegistryMulti`. `RegistryMulti` can be implemented with Mutex or SpinLock.  Acquiring and releasing the lock flag will ensure a synchronized-with (and happen-before) relationship with another thread.
+3. Call `Registry::reg_waker()`. The Registry can be either `RegistrySingle` or `RegistryMulti`. `RegistryMulti` can be implemented with Mutex or SpinLock.  Acquiring and releasing the lock flag will ensure a synchronized-with (and happen-before) relationship with another thread.
 
-4. The sender side should try_send_oneshot() to double check, in case the receiver consumes value before reg_waker() without seeing the SendWaker.  
+4. The sender side should `try_send_oneshot()` to double check, in case the receiver consumes value before reg_waker() without seeing the SendWaker.  
 
     4.1. If send succeeds, the sender may optionally use cancel_waker() to remove the previous SendWaker and set the state to `Done`. (There's no logic error if you don't call cancel_waker, because of the `Init` state, so this can be `Relaxed`).
 
