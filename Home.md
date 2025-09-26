@@ -12,7 +12,7 @@ On 2025.6, I re-visited the long-dusted code, and made some comparison benchmark
 I found our performance is still competitive, but the original API design was bad, so I went for a complete rewrite and released v2.0.
 Within the lifecycle of v2.0, I did these things:
 
-* Explore with the state transfer, some mistakes have been made, and fixed (refer to [State transfer explained](state-transfer))
+* Explore with the state transfer, some mistakes have been made, and fixed (refer to [State transfer explained](https://github.com/frostyplanet/crossfire-rs/wiki/state-transfer#difference-with-v10)
 
 * Found a way to minimize the waker overhead in V1.x, for idle-select scenario （v2.0.17）
 
