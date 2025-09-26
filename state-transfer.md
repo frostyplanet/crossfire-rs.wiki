@@ -14,41 +14,61 @@ pub enum WakerState {
 
 Let view the state transfer from the sender-side:
 
-1) The sender will call the crossbeam try_send().  On try_send success, should always call on_send() to wake up one or more receiver waker. 
+1. The sender will call the crossbeam try_send().  On try_send success, should always call on_send() to wake up one or more receiver waker. 
 
-2) On `SendWaker` is allocated, or being popped from object pool (we reused ChannelWaker only in blocking context, no performance benefit for async context). State is set to `Init`. (Because setting this before we call reg_waker(), so it's safe to use Relaxed, which behaves just like non-atomic)
+2. On `SendWaker` is allocated, or being popped from object pool (we reused ChannelWaker only in blocking context, no performance benefit for async context). State is set to `Init`. (Because setting this before we call reg_waker(), so it's safe to use Relaxed, which behaves just like non-atomic)
 
-3) Call Registry::reg_waker(). The Registry can be either `RegistrySingle` or `RegistryMulti`. `RegistryMulti` can be implemented with Mutex or SpinLock.  Acquiring and releasing the lock flag will ensure a synchronized-with (and happen-before) relationship with another thread.
+3. Call Registry::reg_waker(). The Registry can be either `RegistrySingle` or `RegistryMulti`. `RegistryMulti` can be implemented with Mutex or SpinLock.  Acquiring and releasing the lock flag will ensure a synchronized-with (and happen-before) relationship with another thread.
 
-4) The sender side should try_send_oneshot() to double check, in case the receiver consumes value before reg_waker() without seeing the SendWaker.  
+4. The sender side should try_send_oneshot() to double check, in case the receiver consumes value before reg_waker() without seeing the SendWaker.  
 
-4.1) If send succeeds, the sender may optionally use cancel_waker() to remove the previous SendWaker and set the state to `Done`. (There's no logic error if you don't call cancel_waker, because of the `Init` state, so this can be `Relaxed`).
+    4.1. If send succeeds, the sender may optionally use cancel_waker() to remove the previous SendWaker and set the state to `Done`. (There's no logic error if you don't call cancel_waker, because of the `Init` state, so this can be `Relaxed`).
 
-4.2) If the channel is full,  use `commit_waiting()` to change the state with SeqCst CAS to `Waiting`. If the CAS suc, then the sender may park(); the CAS might fail and see:
+    4.2. If the channel is full,  use `commit_waiting()` to change the state with SeqCst CAS to `Waiting`. If the CAS suc, then the sender may park(); the CAS might fail and see:
 
-4.2.1) `Waked` state (waked up by the other side), go back to step (1).
+      + `Waked` state (waked up by the other side), go back to step (1).
 
-4.2.2) `Closed` state (abort because channel is closed).
+      + `Closed` state (abort because channel is closed).
 
-4.3) If the channel is in an undetermined condition (for example, the `stamp` of the slot has not been updated yet), use cancel_waker() and the previously registered SendWaker should be dropped, then go back to step (1). 
+    4.3. If the channel is in an undetermined condition (for example, the `stamp` of the slot has not been updated yet), use cancel_waker() and the previously registered SendWaker should be dropped, then go back to step (1). 
 
 The receiver side:
 
-5) when try_recv success, call `on_recv()`, in which it will call `fire()` on the sender Registry. `fire()` will `pop()` a registered SendWaker and it will perform `wake_or_copy()`  (For RecvWaker, it is `wake()`).
+5. when try_recv success, call `on_recv()`, in which it will call `fire()` on the sender Registry. `fire()` will `pop()` a registered SendWaker and it will perform `wake_or_copy()`  (For RecvWaker, it is `wake()`).
 
-If `wake_or_copy` returns `WakeResult::Send` or `WakeResult::Waked`, it will stop iteration and return; otherwise, it should continue iteration with `pop()`.  
+    + If `wake_or_copy` returns `WakeResult::Send` or `WakeResult::Waked`, it will stop iteration and return;
 
-6) `wake_or_copy()` / `wake()`:
+    + Otherwise (WakerResult::Next, `WakerResult::Skip`), it should continue iteration with `pop()`.  
 
-It's ok use Relaxed to read the state, because the lock in pop() has already established a happen-before relationship with `reg_waker()`, everything we do before `reg_waker()` and in `reg_waker()` will be seen here. (A load(Relaxed) is equal to a non-atomic read) 
+6. `wake_or_copy()` / `wake()`: It's ok use Relaxed to read the state, because the lock in pop() has already established a happen-before relationship with `reg_waker()`, everything we do before `reg_waker()` and in `reg_waker()` will be seen here. (A load(Relaxed) is equal to a non-atomic read) 
 
-6.1) If the state is `Init, use SeqCst CAS to convert to `Waked`, and let the sender unpark. return `WakeResult::Next` which indicates continue polling more waker.
+    6.1. If the state is `Init` 
 
-6.2) If the state is `Waiting`, do direct_copy if data pointer is set in SendWaker, (return `WakeResult::Sent` on a successful send, it will trigger `on_send()`,  otherwise return `WakeResult::Wake` and let the sender do it by themselves ).
-The change WakerState to `Waked` (or `Done`on direct-copy success) with `SeqCst`. (CAS is not required because the `Waiting` state meansthe  sender is already parked and there is no further action.)
+     + use SeqCst CAS to convert to `Waked`
 
-6.3) If the state is >= `Waked`, these states are considered final, just do nothing and return `WakeResult::Skip`.
- (`Waked` means waker has been canceled), or `Done` (means the double check try_send_oneshot() or try_recv success), or `Closed` (not possible here since our side is not closed)
+         + On CAS success, let the sender unpark, and return `WakeResult::Next` which indicates continue polling more waker.
+
+         + On CAS fail, loop with the new state which has been read. 
+
+    6.2. If the state is `Waiting`,
+
+     + do direct_copy if the data pointer is set in SendWaker,
+
+         + return `WakeResult::Sent` on a successful send, it will trigger `on_send()`
+         
+         + otherwise (channel full), fall through. 
+
+     + Then change WakerState to `Waked` (or `Done` on direct-copy success) with `SeqCst`. (CAS is not required because the `Waiting` state means the sender is already parked and there is no further action.)
+    
+     + let the waker unpark.
+
+    6.3. If the state is >= `Waked`, these states are considered final, just do nothing and return `WakeResult::Skip`.
+
+        + `Waked` means the waker has been canceled
+         
+        + `Done` means the double check try_send_oneshot() or try_recv success
+
+        + `Closed` is not possible here since our side is not closed
 
 **NOTE：**
 
