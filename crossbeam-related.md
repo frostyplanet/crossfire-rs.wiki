@@ -38,6 +38,7 @@ pub struct ArrayQueue<T> {
 There are two atomic `Head` and `Tail` to maintain the position of the reader and writer in the array. `stamp` atomic value in the `Slot` is to tell whether the value is written.  Both readers and writers will backoff and spin when they read an inconsistent state of `stamp`. Therefore, it serves as a fence to prevent unsafely reading from the `value`. 
 
 Only **one reader** can read the queue at one moment, and only **one writer** can write the queue at one moment.
+So the ceiling performance of this algorithm is effectively utilizing **two cores**; If more cores join for contention, there is a cost in spin and yield.
 
 ### The bounded channel
 
