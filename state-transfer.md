@@ -115,4 +115,4 @@ Consider the following scenario without `Init` state, in the case with a bounded
 (10): No more receivers will call try_recv() again, 
 ```
 
-But there is one sender left after (10), thread3(sender) will hang while the channel is empty (because waker2 is not called)
+But there is one sender left after (10), thread2(sender) will hang while the channel is empty (because waker2 is not triggered)
