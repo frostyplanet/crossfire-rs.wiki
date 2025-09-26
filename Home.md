@@ -74,7 +74,7 @@ Meanwhile the safety usage should be considered for MPSC / SPSC against concurre
 
 ## Unbuffered (zero-bound) channels 
 
-There are zero-bound channel in Crossbeam, Flume, and kanal, while tokio::mpsc does not support it. I was thinking [a possible implementation] (https://github.com/frostyplanet/crossfire-rs/discussions/11#discussioncomment-13814874). Because in order to achieve cancellation-safe in the async API, it might need back-and-forth ack, which is bad for performance, and not good for code simplicity. Once I created a poll to see how many people were actually interested in it https://github.com/frostyplanet/crossfire-rs/discussions/25 , it seems zero-bound channel is not as useful as they sound.  
+There are zero-bound channel in Crossbeam, Flume, and kanal, while tokio::mpsc does not support it. I was thinking [a draft](https://github.com/frostyplanet/crossfire-rs/discussions/11#discussioncomment-13814874). Because in order to achieve cancellation-safe in the async API, it might need back-and-forth ack, which is bad for performance, and not good for code simplicity. Once I created a poll to see how many people were actually interested in it https://github.com/frostyplanet/crossfire-rs/discussions/25 , it seems zero-bound channel is not as useful as they sound.  
 
 For the moment, I dropped the plan to implement this feature. If you have a different opinion, welcome to discuss.
 
