@@ -62,7 +62,7 @@ Previously, I thought the speed of Crossbeam is the ceiling, since Crossfire is 
 Because one goal in V2.1 is to make async waker into first-class citizen, the same as thread context,
 I read the code of crossbeam-channel, and found the difference, that the initial idea of Crossfire is notify_one during on_send()/on_recv(),
 but crossbeam-channel is [notify_all](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L142).
-This is our advantage in potential performance, although there's more state in crossfire to prevent starvation.
+This is our advantage in potential performance, although there're more states in crossfire to prevent starvation.
 
 And after the removal of crossbeam-channel, I found that our async performance is better than 2.0, because [waker](https://github.com/crossbeam-rs/crossbeam/blob/master/crossbeam-channel/src/waker.rs#L28) was always empty in async context, and now there's no more extra cost in it. 
 
