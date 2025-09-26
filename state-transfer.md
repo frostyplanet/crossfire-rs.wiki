@@ -24,11 +24,25 @@ Let view the state transfer from the sender-side:
 
     4.1. If send succeeds, the sender may optionally use cancel_waker() to remove the previous SendWaker and set the state to `Done`. (There's no logic error if you don't call cancel_waker, because of the `Init` state, so this can be `Relaxed`).
 
-    4.2. If the channel is full,  use `commit_waiting()` to change the state with SeqCst CAS to `Waiting`. If the CAS suc, then the sender may park(); the CAS might fail and see:
+    4.2. If the channel is full,  use `commit_waiting()` to change the state with SeqCst CAS to `Waiting`.
 
-      + `Waked` state (waked up by the other side), go back to step (1).
+      + If the CAS suc, then the sender may park(); 
 
-      + `Closed` state (abort because channel is closed).
+         + park() could be early return (spurious wake if in async case), check the stat with load(SeqCst)
+
+           + if it's still `Waiting`, then it's safe to park() again.
+          
+           + if it's `Wake`, go to step (1)
+
+           + If it's `Done`: direct-copy success case, return.
+           
+           + If it's `Closed`: abort because the channel is closed.           
+           
+      + the CAS might fail and see:
+
+        + `Waked` state (waked up by the other side), go back to step (1).
+
+        + `Closed` state: abort because the channel is closed.
 
     4.3. If the channel is in an undetermined condition (for example, the `stamp` of the slot has not been updated yet), use cancel_waker() and the previously registered SendWaker should be dropped, then go back to step (1). 
 
@@ -48,7 +62,7 @@ The receiver side:
 
          + On CAS success, let the sender unpark, and return `WakeResult::Next` which indicates continue polling more waker.
 
-         + On CAS fail, loop with the new state which has been read. 
+         + On CAS fail, loop with the new state that has been read. 
 
     6.2. If the state is `Waiting`,
 
