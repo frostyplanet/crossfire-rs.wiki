@@ -26,9 +26,9 @@ Let view the state transfer from the sender-side:
 
 4.2) If the channel is full,  use `commit_waiting()` to change the state with SeqCst CAS to `Waiting`. If the CAS suc, then the sender may park(); the CAS might fail and see:
 
-4.2.1 `Waked` state (waked up by the other side), go back to step (1).
+4.2.1) `Waked` state (waked up by the other side), go back to step (1).
 
-4.2.2 `Closed` state (abort because channel is closed).
+4.2.2) `Closed` state (abort because channel is closed).
 
 4.3) If the channel is in an undetermined condition (for example, the `stamp` of the slot has not been updated yet), use cancel_waker() and the previously registered SendWaker should be dropped, then go back to step (1). 
 
