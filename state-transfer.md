@@ -88,7 +88,7 @@ The receiver side:
          
       + `Done` means the double check try_send_oneshot() or try_recv success
 
-      + `Closed` is not possible here since our side is not closed
+      + `Closed` ignore, since our side is not closed
 
 **NOTE：**
 
