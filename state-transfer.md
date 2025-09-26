@@ -78,11 +78,11 @@ The receiver side:
 
     6.3. If the state is >= `Waked`, these states are considered final, just do nothing and return `WakeResult::Skip`.
 
-        + `Waked` means the waker has been canceled
+      + `Waked` means the waker has been canceled
          
-        + `Done` means the double check try_send_oneshot() or try_recv success
+      + `Done` means the double check try_send_oneshot() or try_recv success
 
-        + `Closed` is not possible here since our side is not closed
+      + `Closed` is not possible here since our side is not closed
 
 **NOTE：**
 
