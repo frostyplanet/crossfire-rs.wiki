@@ -1,6 +1,6 @@
 ## The crossbeam algorithm
 
-There should be credit to Dmitry Vyukov, who authored the original algorithm. The crossbeam crate has implemented it in Rust.
+There should be credit to Dmitry Vyukov, who authored the original algorithm. The crossbeam crate has it implemented in Rust.
 
 <http://www.1024cores.net/home/lock-free-algorithms/queues/bounded-mpmc-queue>
 
