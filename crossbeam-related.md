@@ -77,7 +77,7 @@ In pseudocode:
 * Backoff is essential for performance, because the context switch cost of thread park/unpark is higher than the cost of yield.
 * thread::park() may be spuriously woken (just like the scheduling async runtime). It will check the status of waker; if it's not notified, sleep again.
 
-You might ask, is_full() use two atomic read, why does it make sense to determine a stopping condition?. Because bounded channel has limited slot. after reading `head`, although previously read `tail` is not the same moment as `head`, the channel is "rendezvous" to the same point, no writer can advance the pointer. And because the consumer side is reversed order operations, it also makes sense to is_empty().
+You might ask, is_full() uses two atomic reads, why does it make sense to determine a stopping condition? Because bounded channel has limited slot. After reading `head`, although previously read `tail` is not the same moment as `head`, the channel is "rendezvous" to the same point, no writer can advance the pointer. And because the consumer side is reversed order operations, it also makes sense to is_empty().
 
 ### SegQueue 
 
