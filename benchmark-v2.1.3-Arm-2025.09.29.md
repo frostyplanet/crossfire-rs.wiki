@@ -82,20 +82,6 @@ async-channel |   | 3.91 | 2.4795
 
 ## blocking context
 
-
-### bounded size 1 blocking
-
-unit: million/s
-
-mpsc bounded size 1 blocking | 1x1 | 2x1 | 4x1
--- | -- | -- | --
-crossfire::spsc | 1.2428 |   |  
-crossfire::mpsc | 0.87251 | 1.1933 | 1.2641
-crossfire::mpmc | 1.0303 | 1.1142 | 1.2928
-crossbeam | 2.7557 | 2.8051 | 2.0517
-kanal | 1.117 | 0.9924 | 0.9961
-flume | 0.15911 | 0.19569 | 0.24579
-
 ### bounded size 100 blocking
 
 unit: million/s
@@ -116,6 +102,20 @@ crossfire::mpmc |   | 10.092 | 3.7189
 crossbeam |   | 6.7074 | 2.9651
 kanal |   | 1.3942 | 2.885
 flume |   | 3.5695 | 1.7154
+
+
+### bounded size 1 blocking
+
+unit: million/s
+
+mpsc bounded size 1 blocking | 1x1 | 2x1 | 4x1
+-- | -- | -- | --
+crossfire::spsc | 1.2428 |   |  
+crossfire::mpsc | 0.87251 | 1.1933 | 1.2641
+crossfire::mpmc | 1.0303 | 1.1142 | 1.2928
+crossbeam | 2.7557 | 2.8051 | 2.0517
+kanal | 1.117 | 0.9924 | 0.9961
+flume | 0.15911 | 0.19569 | 0.24579
 
 
 ### unbounded blocking
