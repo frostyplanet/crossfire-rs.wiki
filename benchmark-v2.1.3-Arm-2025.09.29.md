@@ -2,7 +2,7 @@
 
 ## Platform
 
-- VPS from netcup,  6vcpu, unknown varian of ARM 
+- VPS from netcup,  6 vcpu, unknown varian of ARM 
 ```
 CPU implementer : 0x41
 CPU architecture: 8
