@@ -92,8 +92,8 @@ We have a large test suite with various async runtimes and CPU arches, refer to 
 
 [2.1.3 Arm (2025-09-29)](benchmark-v2.1.3-Arm-2025.09.29)
 
-[2.1.0 vs. 2.0.26（2025-09-21）](benchmark-v2.1.0-vs-v2.0.26-2025‐09‐21)
+[2.1.0 vs. 2.0.26 Intel（2025-09-21）](benchmark-v2.1.0-vs-v2.0.26-2025‐09‐21)
 
-[2.0.14（2025-08-03）](benchmark-v2.0.14-2025‐08‐03)
+[2.0.14 Intel（2025-08-03）](benchmark-v2.0.14-2025‐08‐03)
 
-[2.0.0（2025-06-27）](benchmark-v2.0-2025‐06‐27)
+[2.0.0 Intel（2025-06-27）](benchmark-v2.0-2025‐06‐27)
