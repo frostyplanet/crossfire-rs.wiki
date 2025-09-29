@@ -90,6 +90,8 @@ We have a large test suite with various async runtimes and CPU arches, refer to 
 
 # Benchmark
 
+[2.1.3 Arm (2025-09-29)](benchmark-2.1.3-Arm-2025.09.29)
+
 [2.1.0 vs. 2.0.26（2025-09-21）](benchmark-v2.1.0-vs-v2.0.26-2025‐09‐21)
 
 [2.0.14（2025-08-03）](benchmark-v2.0.14-2025‐08‐03)
