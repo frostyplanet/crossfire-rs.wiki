@@ -141,6 +141,6 @@ flume |   | 3.936 | 2.0722
 ## Problem and Analysis
 
 - There's no native CAS instruction on Arm, but crossfire uses a lot of CAS. 
-- Some protection optimization:
+- Some potential optimizations:
   - Skip unnecessary CAS
   - increase yield limit
