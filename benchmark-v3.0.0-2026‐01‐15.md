@@ -161,6 +161,4 @@ flume |   | 8.1359 | 4.8267 | 4.1219 | 4.2847
 
 ## Problem and Analysis
 
-- In async context, SPSC, MPSC benefit from the removable of enum.  while in blocking context, not much change due to compiler already optimized out the unreachable branch for previous versions.
-
-- In size 1 case, in low contention scenario, the new One/OneSpsc flavor is good, while concurrency increase to 8~16, it's possible reach bottle neck due to waker cache disable.
+- In async context, SPSC, MPSC benefit from the removal of enum.  While in the blocking context, not much change due to the compiler already optimized out the unreachable branch for previous versions.
