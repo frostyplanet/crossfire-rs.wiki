@@ -163,5 +163,5 @@ flume |   | 8.1359 | 4.8267 | 4.1219 | 4.2847
 ## Problem and Analysis
 
 - In async context, SPSC, MPSC benefit from the removal of enum.  While in the blocking context, not much change due to the compiler already optimized out the unreachable branch for previous versions.
-- SPSC and MPSC has been greatly improved (compared to beta version), thanks to reduced atomic ops and CPU cache affinity
+- SPSC and MPSC has been greatly improved (+70%/ +30%  compared to beta version), thanks to reduced atomic ops and CPU cache affinity
 - Direct-copy mechanism has been disabled due to miri report of race, performance mostly unchanged for multicore
