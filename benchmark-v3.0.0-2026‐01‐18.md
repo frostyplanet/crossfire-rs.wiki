@@ -160,6 +160,17 @@ flume |   | 8.1359 | 4.8267 | 4.1219 | 4.2847
 
 ![mpmc unbounded blocking](images/benchmark-3.0.0-2026-01-18/mpmc_unbounded_sync.png)
 
+## Select
+
+
+4 mpsc chanels sync context | default/fair | bias | rand
+-- | -- | -- | --
+crossfire multiplex | 46.236 | 12.957 | 12.07
+crossfire select | 29.353 | 11.103 | 16.367
+crossbeam select | 21.489 | 14.174 |  
+
+![4 mpsc select](images/benchmark-3.0.0-2026-01-18/4_mpsc_select.png)
+
 ## Problem and Analysis
 
 - In async context, SPSC, MPSC benefit from the removal of enum.  While in the blocking context, not much change due to the compiler already optimized out the unreachable branch for previous versions.
