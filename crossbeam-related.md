@@ -83,7 +83,8 @@ You might ask, is_full() uses two atomic reads, why does it make sense to determ
 
 My attention has not been put in SegQueue, leave this section for the future. 
 
-## Modification to crossbeam
+## V2.1 Modification to crossbeam
+
 Crossfire 2.1 has dropped the dependency on crossbeam-channel, because the notification layer in it is not used by us.
 This removes the extra cost in waker registry iteration when each time try_send() / try_recv(). 
 
@@ -112,5 +113,15 @@ if head.wrapping_add(self.one_lap) == $tail {
    // full...
 }
 ```
+
+# V3.0 improving the bounded channel
+
+Crossfire v3.0 has added specified implementations for different scenarios, along with the original ArrayQueue (now Array), added ArrayMpsc, ArraySpsc, One, OneMpsc, OneSpsc. 
+
+The main reason is that crossbeam `ArrayQueue` assume MPMC scenario, guarding the array with 4 atomic, that is not necceassry for single thread sender/receiver without contention. And in order to preserve cpu cache (while SeqCst load always issue heavy memory fence that hurt the cache), our new Spsc and Mpsc have split atomics for sender/receiver, packed a cache inside its atomic to store the info last known by SeqCst load. So that when the channel is not empty, it does not need to probe into the other end.
+
+For one-sized special case, because the contention is very high, it will be more logical to merge the state into same atomic, and split into 2 slots for sender and receiver, and rotate the slot number, so that while receiver taking their item out from old slot, the sender can proceed to write the new item in a different slot, it does not break the 1-boundary limit.
+ 
+
 
 
