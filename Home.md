@@ -54,7 +54,9 @@ But in a lockless channel, the sender operations and receiver operations actuall
 
 * When on_recv() doing direct copy, instead of returning to do the message handle logic that it is supposed to do, the receiver wastes time in copying message to the channel for an unrelated sender-side waker. This is bad for latency when the number of senders and receivers is balanced.
 
-So in the end, I removed the direct-copy code in async context, to make sure our API is cancellation-safe. While in blocking context, direct-copy is made optional, only enable when the sender-side is congested. Performance benefit is observed in the one-core VPS scenario.
+**In crossfire v2.1, I removed the direct-copy code in async context**, to make sure our API is cancellation-safe. While in blocking context, direct-copy is made optional, only enable when the sender-side is congested. Performance benefit is observed in the one-core VPS scenario.
+
+**In v3.0, direct copy is completely disable** due to https://github.com/frostyplanet/crossfire-rs/issues/54
 
 ## Crossbeam
 
