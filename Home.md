@@ -92,7 +92,7 @@ We have a large test suite with various async runtimes and CPU arches, refer to 
 
 # Benchmark
 
-[3.0.0 Intel (2026-01-18)] (benchmark-v3.0.0-2026‐01‐18)
+[3.0.0 Intel (2026-01-18)](benchmark-v3.0.0-2026‐01‐18)
 
 [2.1.4 Arm (2025-10-1)](benchmark-v2.1.4-Arm-2025.10.1)
 
